@@ -2,7 +2,7 @@
 const sharp = require('sharp');
 const fs = require('node:fs');
 const dest = 'docs/assets/';
-async function frame(name, accent) {
+async function frame(name, [base, tint, cx, cy]) {
   const src = 'captures/' + name + '.png';
   const { width: w, height: h } = await sharp(src).metadata();
   const pad = 120,
@@ -10,14 +10,15 @@ async function frame(name, accent) {
     W = w + pad * 2,
     H = h + bar + pad * 2;
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>
- <linearGradient id="g" x2="1" y2=".85"><stop stop-color="#102944"/><stop offset=".53" stop-color="${accent}"/><stop offset="1" stop-color="#dfe7ee"/></linearGradient>
- <radialGradient id="r" cx=".07" cy="1" r=".85"><stop stop-color="${accent}"/><stop offset="1" stop-color="#0b263f" stop-opacity="0"/></radialGradient></defs>
- <rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" fill="url(#r)"/>
+ <radialGradient id="light" cx="${cx}%" cy="${cy}%" r="104%">
+   <stop stop-color="${tint}"/><stop offset="1" stop-color="${base}"/>
+ </radialGradient></defs>
+ <rect width="100%" height="100%" fill="url(#light)"/>
  </svg>`);
   const shadow = await sharp({ create: { width: W, height: H, channels: 4, background: '#0000' } })
     .composite([
       {
-        input: { create: { width: w + 22, height: h + bar, channels: 4, background: '#061529b0' } },
+        input: { create: { width: w + 22, height: h + bar, channels: 4, background: '#06152972' } },
         left: pad - 11,
         top: pad + 31,
       },
@@ -44,7 +45,7 @@ async function frame(name, accent) {
   const output = dest + name + '.webp';
   await sharp(svg)
     .composite([
-      { input: await sharp(shadow).blur(30).png().toBuffer() },
+      { input: await sharp(shadow).blur(35).png().toBuffer() },
       { input: cut, left: pad, top: pad },
     ])
     .webp({ lossless: true })
@@ -61,11 +62,14 @@ async function frame(name, accent) {
 (async () => {
   fs.mkdirSync(dest, { recursive: true });
   for (const [name, c] of Object.entries({
-    practice: '#78b3d6',
-    review: '#f5b26b',
-    blocked: '#f68887',
-    receipt: '#5cc5b8',
-    lab: '#6e9abc',
+    // Match the pale form to the blue panel. Light falls across its dark left edge.
+    practice: ['#7195b4', '#e1eff9', 9, 12],
+    // Keep the dimmed dialogs on a shared slate base. Tint the light with each status edge.
+    review: ['#8297ac', '#fae5c6', 72, 0],
+    blocked: ['#8297ac', '#f2cbd0', 30, 0],
+    receipt: ['#7996a8', '#c9efe8', 65, 5],
+    // The network panel has mint paths on navy above a full-width white lab.
+    lab: ['#688da9', '#d5efef', 12, 24],
   }))
     await frame(name, c);
 })();

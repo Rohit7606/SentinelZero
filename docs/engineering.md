@@ -38,7 +38,7 @@ The native dialog owns the current decision. A second submit cannot start anothe
 
 ## What the explanation page knows
 
-[dashboard.js](../dashboard.js) has no access to the previous form state. The four-node relay drawing and multilingual captions are fixed teaching examples. Read aloud uses a matching installed local voice when available. Caption text remains usable without audio. The historical audio asset is outside the server allowlist.
+[dashboard.js](../dashboard.js) has no access to the previous form state. The four-node relay drawing and multilingual captions are fixed teaching examples. Read aloud uses a matching installed local voice when available. Caption text remains usable without audio.
 
 [server.py](../server.py) exposes two independent examples.
 

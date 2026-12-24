@@ -62,7 +62,7 @@ Checks include duplicate submissions, balance consistency, cancellation, keyboar
 
 ## Rebuild the illustrations and gallery
 
-The checked-in images render without design tools. Edit the labels and geometry in [artwork.cjs](artwork.cjs) to regenerate the outlined SVGs. Inter and Rajdhani use the [Inter licence](../fonts/inter-LICENSE.txt) and [Rajdhani licence](../fonts/rajdhani-LICENSE.txt). The [pause banner](assets/pause-banner.svg) and [receipt alternative](assets/review-banner.svg) use the same local type.
+The checked-in images render without design tools. Edit the labels and geometry in [artwork.cjs](artwork.cjs) to regenerate the outlined SVGs. Inter and Rajdhani use the [Inter licence](../fonts/inter-LICENSE.txt) and [Rajdhani licence](../fonts/rajdhani-LICENSE.txt). The [transfer review banner](assets/review-banner.svg) uses the same local type at 1800 × 675.
 
 ```sh
 npm install --prefix docs --no-save --package-lock=false fontkit@2.0.4 wawoff2@2.0.1 sharp@0.34.5
@@ -71,7 +71,7 @@ node tests/browser.cjs --full --capture
 node docs/frame.cjs
 ```
 
-[The frame script](frame.cjs) surrounds actual browser captures with a coloured background and browser strip. Review the ignored `captures/` folder before selecting any recording. The walkthrough uses a silent excerpt of the extension session, slowed for readability. With FFmpeg, substitute the captured WebM path for `session.webm` and adjust the cut to the actual review, stop and explanation transitions.
+[The frame script](frame.cjs) surrounds actual browser captures with a browser strip and a soft background sampled from the interface palette. Review, stop and receipt frames use muted tints from the amber, red and teal accents. Review the ignored `captures/` folder before selecting any recording. The walkthrough uses a silent excerpt of the extension session, slowed for readability. With FFmpeg, substitute the captured WebM path for `session.webm` and adjust the cut to the actual review, stop and explanation transitions.
 
 ```sh
 ffmpeg -ss 0.15 -t 6.45 -i session.webm -filter_complex "fps=6,scale=880:-2:flags=lanczos,setpts=2*PTS,split[x][y];[x]palettegen=max_colors=200[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" docs/assets/walkthrough.gif
