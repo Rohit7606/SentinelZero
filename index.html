@@ -3,129 +3,141 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SentinelZero · Transfer practice</title>
+    <title>Rill • Fictional bank demo</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="extension-styles.css" />
-    <script src="rules.js" defer></script>
-    <script src="content.js" defer></script>
+    <script src="preview.js" defer></script>
   </head>
-  <body>
+  <body class="bank">
     <header class="main-header">
       <div class="wrap">
-        <a class="brand" href="index.html"
-          ><svg aria-hidden="true" viewBox="0 0 40 44">
-            <path fill="#004c8f" d="M20 1 38 8v13q0 13-18 22Q2 34 2 21V8Z" />
-            <path stroke="white" stroke-width="5" d="M15 13v15m10-15v15" /></svg
-          >Sentinel<span>Zero</span></a
-        >
-        <nav aria-label="Lessons">
-          <a href="index.html" aria-current="page">Transfer practice</a
-          ><a href="dashboard.html">How it works</a>
-        </nav>
-        <span class="tag">Practice only</span>
+        <div class="bank-brand">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#5046a6" />
+            <path
+              d="M7 21Q14 10 21 16T34 11M7 29Q14 18 21 24T34 19"
+              stroke="#fff"
+              stroke-width="3.5"
+              fill="none"
+            /></svg
+          >Rill <span>Demo Bank</span>
+        </div>
+        <span class="bank-tag">Fictional bank</span>
       </div>
     </header>
-
-    <main class="wrap" data-lesson="sentinelzero">
+    <main class="wrap" data-bank-demo="sentinelzero">
       <div class="intro">
-        <div class="label">Transfer simulator</div>
-        <h1>Check before you send</h1>
-        <p>Practise a transfer with fictional recipients. No money moves.</p>
+        <div class="label">Personal banking &nbsp; / &nbsp; Transfers</div>
+        <h1>Transfer funds</h1>
+        <p>Simulated accounts only. No real money moves.</p>
       </div>
-      <div class="main-container">
-        <section class="security-section">
-          <div class="label">Practice balance</div>
-          <strong class="balance">₹25,000</strong>
-          <svg class="route" viewBox="0 0 400 110" aria-hidden="true">
-            <path
-              d="M10 73H99C144 73 118 30 174 30H235C290 30 263 73 318 73H390"
-              fill="none"
-              stroke="#6c99c4"
-              stroke-width="3"
-              stroke-dasharray="6 5"
-            />
-            <g fill="#123e69" stroke="#83e3d8" stroke-width="3">
-              <circle cx="18" cy="73" r="10" />
-              <circle cx="382" cy="73" r="10" />
-            </g>
-            <circle cx="200" cy="30" r="27" fill="#82e5d7" />
-            <path d="M194 19v22m12-22v22" stroke="#0b2846" stroke-width="6" />
-          </svg>
-          <h2>Three ways to practise</h2>
-          <ol class="tips">
-            <li><b>Check a transfer</b><span>Start with the sample shop.</span></li>
-            <li><b>Pause and review</b><span>Try the recipient with a digit pattern.</span></li>
-            <li>
-              <b>See a hard stop</b
-              ><span>Choose the listed recipient to see why the demo blocks the transfer.</span>
-            </li>
-          </ol>
+      <div class="bank-grid">
+        <section class="accounts">
+          <h2>From account</h2>
+          <div class="account-card">
+            <svg aria-hidden="true" viewBox="0 0 400 235" preserveAspectRatio="none">
+              <g fill="none" stroke="#d2c8ff" stroke-width="1.5">
+                <path d="M-25 260C115 125 192 347 335 110Q371 50 451 67" />
+                <path d="M-20 268C115 133 198 355 341 118Q377 58 457 75" />
+                <path d="M-14 276C115 141 204 363 347 126Q383 66 463 83" />
+                <path d="M-8 284C115 149 210 371 353 134Q389 74 469 91" />
+                <path d="M-2 292C115 157 216 379 359 142Q395 82 475 99" />
+              </g>
+            </svg>
+            <b>Demo savings</b>
+            <span>Available balance</span>
+            <strong class="balance">₹25,000</strong>
+            <small>INR &nbsp; · &nbsp; Synthetic account</small>
+          </div>
+          <div class="bank-note">
+            <b>Transfer details</b>
+            <p>Saved recipients only</p>
+            <p>Limit per transfer <strong>₹25,000</strong></p>
+          </div>
         </section>
         <section class="transaction-section">
-          <div class="login-box">
-            <h2>Practice transfer</h2>
-            <form id="transfer-form" autocomplete="off" novalidate>
-              <label for="account-input">Practice recipient</label>
-              <select id="account-input" required>
-                <option value="">Choose a recipient</option>
-                <option value="407052806">Sample shop · Standard</option>
-                <option value="481234870">Sample courier · Digit pattern</option>
-                <option value="888888888">Sample desk · Listed recipient</option>
-              </select>
-              <label for="amount-input">Amount in rupees</label>
-              <div class="input-wrapper">
-                <span aria-hidden="true">₹</span
-                ><input
-                  required
-                  id="amount-input"
-                  spellcheck="false"
-                  inputmode="numeric"
-                  type="text"
-                  placeholder="0"
-                  aria-describedby="hint"
-                />
-              </div>
-              <p id="hint">Use a made-up whole amount up to ₹25,000.</p>
-              <p id="error" role="alert"></p>
-              <button id="bank-submit-btn" disabled>Review transfer</button>
-            </form>
-            <p class="note" id="status" role="status">Use the local lesson address to begin.</p>
-          </div>
+          <h2>To recipient</h2>
+          <form id="transfer-form" autocomplete="off" novalidate>
+            <label for="account-input">Saved recipient</label>
+            <select id="account-input" required>
+              <option value="">Choose a recipient</option>
+              <option value="407052806">Willow Paper · Demo shop</option>
+              <option value="481234870">Linden Express · Demo courier</option>
+              <option value="888888888">Aster Desk · Demo supplier</option>
+            </select>
+            <label for="amount-input">Amount in rupees</label>
+            <div class="input-wrapper">
+              <span aria-hidden="true">₹</span
+              ><input
+                required
+                id="amount-input"
+                spellcheck="false"
+                inputmode="numeric"
+                type="text"
+                placeholder="0"
+                aria-describedby="hint"
+              />
+            </div>
+            <p id="hint">Enter a whole amount up to ₹25,000.</p>
+            <p id="error" role="alert"></p>
+            <button id="bank-submit-btn" disabled>Review simulated transfer</button>
+          </form>
         </section>
       </div>
-      <dialog id="receipt" aria-labelledby="decision" aria-describedby="reason">
-        <div class="receipt-header"><span>SentinelZero</span><span>Practice only</span></div>
-        <div class="receipt-paper">
-          <div id="flag" class="label"></div>
-          <h2 id="decision"></h2>
-          <p id="reason"></p>
-          <dl>
-            <div>
-              <dt>Recipient</dt>
-              <dd id="recipient"></dd>
-            </div>
-            <div>
-              <dt>Practice amount</dt>
-              <dd id="amount"></dd>
-            </div>
-            <div>
-              <dt id="balance-label"></dt>
-              <dd id="remaining"></dd>
-            </div>
-          </dl>
-          <p id="assist" role="status"></p>
-          <div class="actions">
-            <button class="secondary" id="cancel">Go back</button>
-            <button id="confirm">Hold for 3 seconds</button>
-            <a id="explain" class="button" href="dashboard.html">See why</a>
+      <section class="extension-bar" aria-label="SentinelZero status">
+        <div class="extension-status">
+          <svg width="32" height="36" viewBox="0 0 40 44" aria-hidden="true">
+            <path fill="#004c8f" d="M20 1 38 8v13q0 13-18 22Q2 34 2 21V8Z" />
+            <path stroke="#fff" stroke-width="5" d="M15 13v15m10-15v15" />
+          </svg>
+          <div>
+            <b>SentinelZero</b>
+            <p id="status" role="status">Extension inactive. Load it in Chromium or open the preview.</p>
           </div>
-          <button class="text-button" id="alternative">Confirm without holding</button>
         </div>
-      </dialog>
+        <button class="secondary" id="preview" disabled>Open preview</button>
+        <a id="report" href="dashboard.html" hidden>Risk report</a>
+      </section>
+      <template id="intervention">
+        <dialog id="receipt" aria-labelledby="decision" aria-describedby="reason">
+          <div class="receipt-header">
+            <span
+              ><svg aria-hidden="true" viewBox="0 0 40 44" width="22" height="24">
+                <path fill="#83e3d8" d="M20 1 38 8v13q0 13-18 22Q2 34 2 21V8Z" />
+                <path stroke="#102944" stroke-width="5" d="M15 13v15m10-15v15" /></svg
+              >SentinelZero</span
+            ><span id="source"></span>
+          </div>
+          <div class="receipt-paper">
+            <div id="flag" class="label"></div>
+            <h2 id="decision"></h2>
+            <p id="reason"></p>
+            <dl>
+              <div>
+                <dt>Recipient</dt>
+                <dd id="recipient"></dd>
+              </div>
+              <div>
+                <dt>Simulated amount</dt>
+                <dd id="amount"></dd>
+              </div>
+              <div>
+                <dt id="balance-label"></dt>
+                <dd id="remaining"></dd>
+              </div>
+            </dl>
+            <p id="assist" role="status"></p>
+            <div class="actions">
+              <button class="secondary" id="cancel">Go back</button>
+              <button id="confirm">Hold for 3 seconds</button>
+              <a id="explain" class="button" href="dashboard.html">See why</a>
+            </div>
+            <button class="text-button" id="alternative">Confirm without holding</button>
+          </div>
+        </dialog>
+      </template>
     </main>
-    <footer class="wrap">
-      Synthetic examples only. Each round starts with the same practice balance.
-    </footer>
+    <footer class="wrap">Local demonstration · Use fictional amounts only.</footer>
   </body>
 </html>

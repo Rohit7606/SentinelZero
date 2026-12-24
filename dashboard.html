@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SentinelZero · How it works</title>
+    <title>SentinelZero · Risk report</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="extension-styles.css" />
@@ -18,21 +18,20 @@
             <path stroke="white" stroke-width="5" d="M15 13v15m10-15v15" /></svg
           >Sentinel<span>Zero</span></a
         >
-        <nav aria-label="Lessons">
-          <a href="index.html">Transfer practice</a
-          ><a href="dashboard.html" aria-current="page">How it works</a>
+        <nav aria-label="Demo">
+          <a href="index.html">Demo bank</a><a href="dashboard.html" aria-current="page">Risk report</a>
         </nav>
-        <span class="tag">Practice only</span>
+        <span class="tag">Synthetic data</span>
       </div>
     </header>
 
-    <main class="wrap lesson">
+    <main class="wrap report">
       <div class="intro">
-        <div class="label">How it works</div>
-        <h1>Why a transfer can stop</h1>
+        <div class="label">Risk report</div>
+        <h1>Why a recipient is blocked</h1>
         <p>
-          A list match stops the simulation. A pattern or unusual editing activity asks you to review
-          it.
+          An exact match on the local blocklist stops confirmation. This example explains the rule
+          without receiving transfer details.
         </p>
       </div>
       <div class="main-container">
@@ -68,7 +67,7 @@
               <text x="392" y="96">C</text>
             </g>
           </svg>
-          <p class="caption">A teaching diagram, independent of the practice form and the model.</p>
+          <p class="caption">Illustration only. No transfer history is collected.</p>
         </section>
         <section class="transaction-section">
           <h2>Review the warning</h2>
@@ -84,11 +83,11 @@
         </section>
       </div>
       <section class="lab">
-        <div class="label">Optional model lab</div>
-        <h2>Compare a synthetic sample</h2>
+        <div class="label">Independent experiment</div>
+        <h2>Isolation Forest anomaly score</h2>
         <p>
-          Send five preset numbers to the local Isolation Forest API. This exercise never uses your form
-          entries or changes a transfer decision.
+          Send five preset numbers to the local Isolation Forest API. The score has no effect on the
+          extension.
         </p>
         <div class="controls">
           <label for="scenario">Sample</label
@@ -104,6 +103,6 @@
         </p>
       </section>
     </main>
-    <footer class="wrap"><a href="index.html">Back to transfer practice</a></footer>
+    <footer class="wrap"><a href="index.html">Back to the demo bank</a></footer>
   </body>
 </html>

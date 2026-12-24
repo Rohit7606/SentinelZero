@@ -54,3 +54,14 @@ test('manifest scopes automatic execution', () => {
     'http://127.0.0.1:8741/sentinelzero/index.html',
   ]);
 });
+
+test('recipient and editing warnings identify the rule without disclosing input history', () => {
+  const corrected = { ...empty(), edits: 6 };
+  assert.equal(decide(standard, '4500', corrected).signal, 'corrections');
+  assert.equal(decide('481234870', '4500', corrected).signal, 'pattern');
+  assert.equal(
+    decide(standard, '4500', { ...empty(), pastes: 1, samples: 1, elapsed: 35 }).signal,
+    'paste',
+  );
+  assert.equal(decide('888888888', '4500', corrected).state, 'blocked');
+});

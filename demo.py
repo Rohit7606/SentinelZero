@@ -7,7 +7,7 @@ ORIGIN = "127.0.0.1:8741"
 FILES = {
     "index.html": "text/html", "dashboard.html": "text/html",
     "styles.css": "text/css", "extension-styles.css": "text/css",
-    "rules.js": "text/javascript", "content.js": "text/javascript",
+    "preview.js": "text/javascript", "rules.js": "text/javascript", "content.js": "text/javascript",
     "dashboard.js": "text/javascript",
     "fonts/inter.woff2": "font/woff2", "fonts/rajdhani.woff2": "font/woff2",
 }

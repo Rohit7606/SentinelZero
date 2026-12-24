@@ -62,13 +62,14 @@ async function frame(name, [base, tint, cx, cy]) {
 (async () => {
   fs.mkdirSync(dest, { recursive: true });
   for (const [name, c] of Object.entries({
-    // Match the pale form to the blue panel. Light falls across its dark left edge.
-    practice: ['#7195b4', '#e1eff9', 9, 12],
-    // Keep the dimmed dialogs on a shared slate base. Tint the light with each status edge.
-    review: ['#8297ac', '#fae5c6', 72, 0],
-    blocked: ['#8297ac', '#f2cbd0', 30, 0],
-    receipt: ['#7996a8', '#c9efe8', 65, 5],
-    // The network panel has mint paths on navy above a full-width white lab.
+    // The simulated bank uses a pale workspace and an indigo balance card.
+    bank: ['#878fbb', '#e4e6fb', 10, 12],
+    // Keep the shaded bank visible, echoing only the current intervention accent.
+    review: ['#8995ae', '#fae5c6', 72, 0],
+    timer: ['#8395b5', '#c3e9e4', 63, 86],
+    blocked: ['#8995ae', '#f1ccd5', 30, 0],
+    receipt: ['#7e92ab', '#c9efe8', 65, 5],
+    // The report has mint paths on navy above a full-width white experiment.
     lab: ['#688da9', '#d5efef', 12, 24],
   }))
     await frame(name, c);

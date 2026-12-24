@@ -123,7 +123,7 @@ function save(name, title, w, h, body) {
   );
   save(
     'review-banner',
-    'SentinelZero. Practise the pause before a transfer.',
+    'SentinelZero. Browser extension. A moment to check before you send.',
     1800,
     675,
     bg +
@@ -133,7 +133,7 @@ function save(name, title, w, h, body) {
       path('M897 455C1030 455 950 186 1180 186M1615 454Q1760 454 1810 300', teal, 5, dashed) +
       receipt +
       shield(95, 126, 1.45, blue, white) +
-      text(178, 169, 'FRAUD AWARENESS', 27, blue, 760, false, 4) +
+      text(178, 169, 'BROWSER EXTENSION', 27, blue, 760, false, 4) +
       brand(86, 375, 144, ink, blue) +
       text(98, 464, 'A moment to check before you send.', 40, ink, 550) +
       box(100, 527, 123, 9, 5, blue) +
@@ -172,7 +172,7 @@ function save(name, title, w, h, body) {
       dot(1100, 362, 15, amber) +
       dot(1540, 153, 12, teal) +
       shield(99, 112, 1.5, teal, night) +
-      text(188, 158, 'TRANSFER PRACTICE', 26, teal, 680, false, 4) +
+      text(188, 158, 'BROWSER EXTENSION', 26, teal, 680, false, 4) +
       brand(86, 364, 169, white, teal) +
       text(101, 466, 'Pause. Check the details.', 49, white, 560) +
       text(101, 531, 'Decide what happens next.', 49, white, 560),
@@ -180,9 +180,9 @@ function save(name, title, w, h, body) {
   const arrow = (x, y, dy = 28) =>
     path('M' + x + ' ' + y + 'v' + dy, teal, 4) +
     path('M' + (x - 9) + ' ' + (y + dy - 9) + 'l9 9 9 -9', teal, 4);
-  function row(x, y, w, n, title, description, tint = teal) {
+  function row(x, y, w, n, title, description, tint = teal, surface = '#163855') {
     return (
-      box(x, y, w, 114, 15, '#163855') +
+      box(x, y, w, 114, 15, surface) +
       text(x + 25, y + 67, n, 36, tint, 'title') +
       text(x + 90, y + 45, title, 31, white, 680) +
       text(x + 90, y + 85, description, 24, '#d2e5f4', 470)
@@ -191,38 +191,77 @@ function save(name, title, w, h, body) {
   const stage = (x, label) => text(x, 148, label, 23, teal, 730, false, 2);
   save(
     'architecture',
-    'Local rules control practice. Only optional synthetic presets reach the separate API.',
+    'The fictional bank hosts the form. SentinelZero checks and intervenes in the browser. Only independent presets reach the model.',
     1500,
-    889,
-    box(0, 0, 1500, 889, 0, night) +
-      text(53, 77, 'How SentinelZero works', 59, white, 'title') +
-      path('M750 124V847', '#4b718d', 2, dashed) +
-      stage(54, 'TRANSFER PRACTICE   /   BROWSER') +
-      stage(798, 'OPTIONAL LAB   /   SEPARATE EXERCISE') +
-      row(50, 183, 650, '01', 'Practice form', 'Page or extension binds once.') +
-      arrow(374, 300, 34) +
-      row(50, 340, 650, '02', 'Validate the selection', 'Preset recipient and whole amount') +
-      arrow(374, 457, 34) +
-      row(50, 497, 650, '03', 'Apply local rules', 'List first, then pattern and editing signals') +
-      arrow(374, 614, 34) +
-      row(50, 654, 650, '04', 'Show the decision', 'Stop, timed review or ordinary review') +
-      text(55, 827, 'No form values sent to the API.', 27, teal, 620) +
-      row(796, 183, 650, 'A', 'Choose a dashboard preset', 'Five fixed numbers, sent on request') +
-      arrow(1121, 300, 34) +
-      row(796, 340, 650, 'B', 'Loopback FastAPI', 'Validate inputs for POST /analyze_risk') +
-      arrow(1121, 457, 34) +
-      row(796, 497, 650, 'C', 'Isolation Forest', 'Score the sample against synthetic data') +
-      arrow(1121, 614, 34) +
-      row(796, 654, 650, 'D', 'Display the score', 'An unavailable API leaves practice intact.') +
-      text(800, 815, 'The teaching diagram and topology endpoint', 23, '#d2e5f4') +
-      text(800, 846, 'are separate fixed examples.', 23, '#d2e5f4'),
+    1050,
+    box(0, 0, 1500, 1050, 0, night) +
+      text(53, 77, 'Before a transfer is confirmed', 59, white, 'title') +
+      path('M785 124V995', '#4b718d', 2, dashed) +
+      stage(54, 'TRANSFER FLOW   /   BROWSER') +
+      stage(825, 'INDEPENDENT MODEL EXPERIMENT') +
+      row(
+        50,
+        183,
+        694,
+        '01',
+        'Rill Demo Bank',
+        'Select a fictional recipient and amount',
+        '#e5dbff',
+        '#423d81',
+      ) +
+      arrow(397, 300, 34) +
+      box(36, 338, 722, 480, 24, '#0c3050') +
+      shield(65, 356, 0.83, teal, night) +
+      text(111, 386, 'SentinelZero', 36, white, 'title') +
+      text(335, 383, 'MANIFEST V3 EXTENSION', 20, teal, 700, false, 2) +
+      row(
+        50,
+        407,
+        694,
+        '02',
+        'Intercept form submission',
+        'Validate inputs and check the recipient list',
+      ) +
+      arrow(397, 524, 27) +
+      row(50, 557, 694, '03', 'If unlisted, check signals', 'ID pattern, paste timing and corrections') +
+      arrow(397, 674, 27) +
+      row(
+        50,
+        707,
+        694,
+        '04',
+        'Intervene before confirmation',
+        'Block, pause for review or ask to confirm',
+      ) +
+      arrow(397, 825, 31) +
+      row(
+        50,
+        862,
+        694,
+        '05',
+        'Simulated outcome',
+        'Unchanged balance or a local receipt',
+        '#e5dbff',
+        '#423d81',
+      ) +
+      row(822, 183, 628, 'A', 'Report page', 'Choose one fixed synthetic sample') +
+      arrow(1136, 300, 34) +
+      row(822, 340, 628, 'B', 'Loopback API', 'Validate five numeric features') +
+      arrow(1136, 457, 34) +
+      row(822, 497, 628, 'C', 'Isolation Forest', 'Score against generated data') +
+      arrow(1136, 614, 34) +
+      row(822, 654, 628, 'D', 'Display anomaly score', 'Negative values indicate outliers') +
+      path('M824 824H1449', '#47738c', 2) +
+      text(825, 882, 'No transfer data enters the model.', 27, teal, 680) +
+      text(825, 931, 'The extension works without the API.', 25, '#d2e5f4') +
+      text(825, 971, 'The score cannot change the decision.', 25, '#d2e5f4'),
   );
   let choices =
-    box(0, 0, 1500, 560, 24, pale) + text(48, 84, 'What changes the next step?', 58, ink, 'title');
+    box(0, 0, 1500, 560, 24, pale) + text(48, 84, 'How SentinelZero intervenes', 58, ink, 'title');
   const cards = [
     [
-      'Listed recipient',
-      'Stop',
+      'Blocklist match',
+      'Block',
       'No confirmation offered.',
       'Balance stays unchanged.',
       red,
@@ -230,7 +269,7 @@ function save(name, title, w, h, body) {
       'M-18 0h36',
     ],
     [
-      'Pattern or edits',
+      'ID or editing signal',
       'Pause',
       'Review for three seconds.',
       'Finish or go back.',
@@ -240,7 +279,7 @@ function save(name, title, w, h, body) {
     ],
     [
       'No rule matched',
-      'Check',
+      'Confirm',
       'Review the details.',
       'Finish or go back.',
       blue,
@@ -260,7 +299,7 @@ function save(name, title, w, h, body) {
       text(x + 32, 428, l1, 25, ink) +
       text(x + 32, 467, l2, 25, ink);
   });
-  save('decisions', 'Local decision paths for a valid practice transfer', 1500, 560, choices);
+  save('decisions', 'Extension decisions for a valid simulated transfer', 1500, 560, choices);
   const icons = [
     ['mv3', 'Manifest V3', shield(8, 6, 0.41, teal, ink)],
     ['js', 'JavaScript', box(8, 7, 16, 16, 3, amber) + text(10, 20, 'JS', 10, ink, 800)],

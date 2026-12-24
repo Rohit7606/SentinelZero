@@ -1,23 +1,27 @@
-# How the lesson makes decisions
+# How SentinelZero intervenes
 
 [Back to the walkthrough](../README.md#walkthrough)
 
-## Transfer practice
+## Extension intervention
 
 [demo.py](../demo.py) serves a fixed list of public files under `/sentinelzero/`. It rejects other hosts, disables caching and referrers, prevents framing and form submission, and limits script connections to the optional loopback API. It does not serve the repository, recording files or API implementation.
 
-The [manifest](../manifest.json) has no background worker or optional privileges. A content-script match limits the host and path. An additional inclusion glob specifies the port. [rules.js](../rules.js) and [content.js](../content.js) check the exact URL, top frame and lesson marker. The extension runs at document end. The standalone page gives it a short head start, then checks the same DOM marker before binding. This coordinates two JavaScript contexts without storing state across visits.
+Rill Demo Bank supplies the form, a disabled review button and an inert dialog template. No banking backend exists. The [Manifest V3 extension](../manifest.json) supplies the automatic intervention. It declares a single content script entry, no background worker and no extra API or host permissions. The URL match limits the host and path. An inclusion glob specifies the port.
+
+[The rules](../rules.js) and [content script](../content.js) check the exact URL, top frame and demo marker. At document end the extension mounts the dialog, enables review and intercepts the form's submit event. It cancels the browser's default submission before validating the selection. Outcomes exist only in the dialog. The design depends on a known form and template. It makes no claim about arbitrary websites.
+
+Without the extension, [preview.js](../preview.js) offers **Open preview**. Only that action loads the scripts in the page context. The preview displays its own label. A shared DOM marker prevents a second binding. The marker coordinates the demo and does not authenticate any site. The browser suite also suppresses the preview loader and verifies the extension still blocks a listed recipient.
 
 ```mermaid
 flowchart TD
-  A[Review transfer] --> B{Known practice ID and valid amount?}
+  A[Review simulated transfer] --> B{Known demo ID and valid amount?}
   B -->|No| C[Correct the form]
   B -->|Yes| D{Local list match?}
   D -->|Yes| E[Stop with unchanged balance]
   D -->|No| F{Pattern or editing rule?}
   F -->|Yes| G[Timed review]
   F -->|No| H[Ordinary review]
-  G -->|Hold completes or timed review then finish| I[Practice receipt]
+  G -->|Hold completes or timed review then finish| I[Simulated receipt]
   H -->|Finish| I
   E -->|Go back| C
   G -->|Go back| C
@@ -26,7 +30,7 @@ flowchart TD
 
 The form offers three fictional choices. The rule module also recognises all eight list fixtures for testing. An amount must be a whole number from 1 through 25,000 without leading zeros, separators or decimals. An exact Set lookup takes priority over all other checks. The first matching reason wins.
 
-1. **List.** A match stops the round. The list is bundled with the lesson and has no external source or updates.
+1. **List.** A match stops the round. The list is bundled with the extension and has no external source or updates.
 2. **Pattern.** Scan adjacent digits for two consecutive increases of one. This can flag an ordinary identifier.
 3. **Paste and timing.** Require a paste plus at least one measured interval and a mean below 50 ms. Consecutive text insertions contribute only when the interval exceeds 10 ms and is below 2,000 ms. Other input types break the timing sequence.
 4. **Corrections.** More than five backward deletions also trigger review. Device and input method affect these events. Corrections cannot establish intent or coercion.
@@ -38,14 +42,14 @@ The native dialog owns the current decision. A second submit cannot start anothe
 
 ## What the explanation page knows
 
-[dashboard.js](../dashboard.js) has no access to the previous form state. The four-node relay drawing and multilingual captions are fixed teaching examples. Read aloud uses a matching installed local voice when available. Caption text remains usable without audio.
+[dashboard.js](../dashboard.js) has no access to the previous form state. The four-node relay drawing and multilingual captions are fixed examples. Read aloud uses a matching installed local voice when available. Caption text remains usable without audio.
 
 [server.py](../server.py) exposes two independent examples.
 
 - **GET /network_topology** returns six fixture nodes and five edges. The drawing does not fetch this graph. Neither represents an observed transfer.
 - **POST /analyze_risk** accepts a single feature vector. Only a manual **Run sample** action sends one of three presets. Fetch omits credentials, rejects redirects and times out after four seconds. Missing or inconsistent responses show an unavailable message and allow retry.
 
-The local service checks the host and permits browser reads from the lesson origin. CORS does not authenticate callers. Keep both servers on an isolated machine and stop them after use. The API keeps the fitted model in process memory and writes no samples. The documented command disables access logging.
+The local service checks the host and permits browser reads from the local bank origin. CORS does not authenticate callers. Keep both servers on an isolated machine and stop them after use. The API keeps the fitted model in process memory and writes no samples. The documented command disables access logging.
 
 ## Model inputs
 
@@ -59,7 +63,7 @@ The forest consumes these five fields in order. The schema rejects additional fi
 | `backspace_count` | Deletions | Integer 0–100 |
 | `time_to_click` | Elapsed seconds | 0–3,600 |
 
-These are lab features. The transfer form never assembles this vector. The standard page works without Python model dependencies.
+These are lab features. The transfer form never assembles this vector. The extension works without Python model dependencies.
 
 ## Synthetic evaluation
 
@@ -76,3 +80,8 @@ The training generator and the 100-tree forest each use seed 42. Isolation Fores
 | Slow corrections | 50 | 50 |
 
 The group names describe how rows were generated. They provide no ground truth about fraud. Even the reference group produced outliers. These counts test repeatability under deliberately separated conditions. Real-world accuracy, false alarms, fairness and the effect of an intervention remain unknown. Establishing those would require independent evidence and a separately governed study.
+
+
+## What remains a proposal
+
+The project asks whether interrupting a pressured transfer can help a person reconsider. The prototype does not listen to calls, infer intent, consult a live watchlist or interact with bank infrastructure. Evaluating those risks or any institution-specific integration lies outside this demonstration. Future work could test whether users understand each warning and can dismiss a false alarm without assistance.
