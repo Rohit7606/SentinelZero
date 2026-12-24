@@ -1,109 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to HDFC Bank NetBanking</title>
-    <link rel="stylesheet" href="styles.css">
-    <!-- Using Inter font for modern look that matches typically clean banking UIs -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SentinelZero · Transfer practice</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="extension-styles.css" />
+    <script src="rules.js" defer></script>
+    <script src="content.js" defer></script>
+  </head>
+  <body>
     <header class="main-header">
-        <div class="logo-area">
-            <!-- HDFC Logo Placeholder / Text -->
-            <div class="logo-box">
-                <span class="logo-sq"></span>
-                <span class="logo-text">HDFC BANK</span>
-            </div>
-        </div>
-        <div class="header-links">
-            <span>Customer Care</span>
-            <span>Find Nearest Branch</span>
-        </div>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg aria-hidden="true" viewBox="0 0 40 44">
+            <path fill="#004c8f" d="M20 1 38 8v13q0 13-18 22Q2 34 2 21V8Z" />
+            <path stroke="white" stroke-width="5" d="M15 13v15m10-15v15" /></svg
+          >Sentinel<span>Zero</span></a
+        >
+        <nav aria-label="Lessons">
+          <a href="index.html" aria-current="page">Transfer practice</a
+          ><a href="dashboard.html">How it works</a>
+        </nav>
+        <span class="tag">Practice only</span>
+      </div>
     </header>
 
-    <div class="main-container">
-        
-        <!-- Left Section: Security Banner -->
+    <main class="wrap" data-lesson="sentinelzero">
+      <div class="intro">
+        <div class="label">Transfer simulator</div>
+        <h1>Check before you send</h1>
+        <p>Practise a transfer with fictional recipients. No money moves.</p>
+      </div>
+      <div class="main-container">
         <section class="security-section">
-            <div class="security-card">
-                <div class="security-header">
-                    <h2>Stay Safe</h2>
-                    <p>Secure Banking Tips</p>
-                </div>
-                <ul class="security-tips">
-                    <li>
-                        <div class="icon-box">🔒</div>
-                        <div class="text-box">
-                            <strong>Always check the URL</strong>
-                            <p>Ensure it starts with https://</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="icon-box">🛡️</div>
-                        <div class="text-box">
-                            <strong>Keep your password safe</strong>
-                            <p>Never share your IPIN (Password) with anyone.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="icon-box">📱</div>
-                        <div class="text-box">
-                            <strong>Beware of Phishing</strong>
-                            <p>We never ask for OTP/PIN over phone/SMS/Email.</p>
-                        </div>
-                    </li>
-                </ul>
-                <div class="security-footer">
-                    <a href="#">Read more security tips &rsaquo;</a>
-                </div>
-            </div>
+          <div class="label">Practice balance</div>
+          <strong class="balance">₹25,000</strong>
+          <svg class="route" viewBox="0 0 400 110" aria-hidden="true">
+            <path
+              d="M10 73H99C144 73 118 30 174 30H235C290 30 263 73 318 73H390"
+              fill="none"
+              stroke="#6c99c4"
+              stroke-width="3"
+              stroke-dasharray="6 5"
+            />
+            <g fill="#123e69" stroke="#83e3d8" stroke-width="3">
+              <circle cx="18" cy="73" r="10" />
+              <circle cx="382" cy="73" r="10" />
+            </g>
+            <circle cx="200" cy="30" r="27" fill="#82e5d7" />
+            <path d="M194 19v22m12-22v22" stroke="#0b2846" stroke-width="6" />
+          </svg>
+          <h2>Three ways to practise</h2>
+          <ol class="tips">
+            <li><b>Check a transfer</b><span>Start with the sample shop.</span></li>
+            <li><b>Pause and review</b><span>Try the recipient with a digit pattern.</span></li>
+            <li>
+              <b>See a hard stop</b
+              ><span>Choose the listed recipient to see why the demo blocks the transfer.</span>
+            </li>
+          </ol>
         </section>
-
-        <!-- Right Section: Fund Transfer Form -->
         <section class="transaction-section">
-            <div class="login-box">
-                <div class="login-header">
-                    <h1>Fund Transfer</h1>
-                    <div class="underline"></div>
-                </div>
-
-                <form id="transfer-form" onsubmit="event.preventDefault();">
-                    
-                    <div class="form-group">
-                        <label for="account-input">Payee Account Number</label>
-                        <div class="input-wrapper">
-                            <input required type="text" id="account-input" placeholder="Enter Account Number" maxlength="18" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="amount-input">Amount (₹)</label>
-                        <div class="input-wrapper">
-                            <span class="currency-symbol">₹</span>
-                            <input type="number" id="amount-input" placeholder="0.00" required>
-                        </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" id="bank-submit-btn">Transfer Now</button>
-                    </div>
-
-                    <div class="form-footer">
-                        <p>By clicking Transfer, you agree to the <a href="#">Terms & Conditions</a>.</p>
-                    </div>
-
-                </form>
-            </div>
+          <div class="login-box">
+            <h2>Practice transfer</h2>
+            <form id="transfer-form" autocomplete="off" novalidate>
+              <label for="account-input">Practice recipient</label>
+              <select id="account-input" required>
+                <option value="">Choose a recipient</option>
+                <option value="407052806">Sample shop · Standard</option>
+                <option value="481234870">Sample courier · Digit pattern</option>
+                <option value="888888888">Sample desk · Listed recipient</option>
+              </select>
+              <label for="amount-input">Amount in rupees</label>
+              <div class="input-wrapper">
+                <span aria-hidden="true">₹</span
+                ><input
+                  required
+                  id="amount-input"
+                  spellcheck="false"
+                  inputmode="numeric"
+                  type="text"
+                  placeholder="0"
+                  aria-describedby="hint"
+                />
+              </div>
+              <p id="hint">Use a made-up whole amount up to ₹25,000.</p>
+              <p id="error" role="alert"></p>
+              <button id="bank-submit-btn" disabled>Review transfer</button>
+            </form>
+            <p class="note" id="status" role="status">Use the local lesson address to begin.</p>
+          </div>
         </section>
-
-    </div>
-
-    <footer class="main-footer">
-        <p>&copy; Copyright HDFC Bank Ltd. Terms and Conditions apply. <br> Best viewed in Edge, Chrome, Safari, and Firefox.</p>
+      </div>
+      <dialog id="receipt" aria-labelledby="decision" aria-describedby="reason">
+        <div class="receipt-header"><span>SentinelZero</span><span>Practice only</span></div>
+        <div class="receipt-paper">
+          <div id="flag" class="label"></div>
+          <h2 id="decision"></h2>
+          <p id="reason"></p>
+          <dl>
+            <div>
+              <dt>Recipient</dt>
+              <dd id="recipient"></dd>
+            </div>
+            <div>
+              <dt>Practice amount</dt>
+              <dd id="amount"></dd>
+            </div>
+            <div>
+              <dt id="balance-label"></dt>
+              <dd id="remaining"></dd>
+            </div>
+          </dl>
+          <p id="assist" role="status"></p>
+          <div class="actions">
+            <button class="secondary" id="cancel">Go back</button>
+            <button id="confirm">Hold for 3 seconds</button>
+            <a id="explain" class="button" href="dashboard.html">See why</a>
+          </div>
+          <button class="text-button" id="alternative">Confirm without holding</button>
+        </div>
+      </dialog>
+    </main>
+    <footer class="wrap">
+      Synthetic examples only. Each round starts with the same practice balance.
     </footer>
-
-</body>
+  </body>
 </html>

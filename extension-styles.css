@@ -1,50 +1,110 @@
-/* --- CLEAN BUTTON STYLES --- */
-.sahayak-btn {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    margin-right: 10px; 
+/* The lesson owns these styles. The extension injects no styles on other pages. */
+#receipt {
+  padding: 0;
+  border: 0;
+  border-top: 6px solid var(--blue);
+  border-radius: 16px;
+  width: min(465px, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  color: var(--ink);
+  box-shadow: 0 24px 100px #00163055;
 }
-
-/* --- THE HEAVY BUTTON STATE --- */
-.sahayak-btn-heavy {
-    background-color: #333 !important; 
-    border: 2px solid #ff4b4b !important; 
-    cursor: not-allowed; 
-    transform: scale(0.98);
+#receipt::backdrop {
+  background: #071a32aa;
 }
-
-.sahayak-fill-bar {
-    position: absolute; top: 0; left: 0; height: 100%; width: 0%;
-    background-color: #ff4b4b; z-index: 0; transition: width 3s linear;
+#receipt[data-state='blocked'] {
+  border-color: #ef4654;
 }
-
-.sahayak-btn-text { position: relative; z-index: 1; }
-
-/* --- THE RECEIPT MODAL --- */
-#sahayak-receipt-modal {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.9); z-index: 99999;
-    display: flex; justify-content: center; align-items: center;
+#receipt[data-state='review'] {
+  border-color: #f6ac42;
 }
-
+#receipt[data-state='done'] {
+  border-color: #2cbda8;
+}
+.receipt-header,
+dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.receipt-header {
+  background: var(--ink);
+  color: white;
+  padding: 13px 26px;
+  font-size: 14px;
+}
+.receipt-header span:first-child {
+  font:
+    700 22px Rajdhani,
+    sans-serif;
+}
 .receipt-paper {
-    background: #fff; width: 350px; padding: 25px; border-radius: 5px;
-    box-shadow: 0 0 30px rgba(255, 75, 75, 0.4);
-    font-family: 'Courier New', Courier, monospace; 
-    text-align: center;
-    border-top: 5px solid #ff4b4b;
+  padding: clamp(18px, 4vw, 30px);
 }
-
-.receipt-risk-text { color: #d32f2f; font-weight: bold; font-size: 14px; margin: 15px 0; border: 1px dashed red; padding: 5px;}
-.future-balance { font-size: 32px; color: #d32f2f; font-weight: bold; margin: 10px 0; }
-.receipt-actions { display: flex; justify-content: space-between; margin-top: 20px; }
-.btn-proceed { background: #ff4b4b; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 3px;}
-.btn-cancel { background: #eee; border: none; padding: 10px 20px; cursor: pointer; border-radius: 3px;}
+[data-state='blocked'] #flag {
+  color: var(--red);
+}
+[data-state='review'] #flag {
+  color: #8a4800;
+}
+#decision {
+  margin: 6px 0 11px;
+  font-size: 28px;
+}
+dl {
+  font-size: 15px;
+  margin: 20px 0 12px;
+  padding: 12px 0;
+  border-block: 1px dashed #a4bacd;
+}
+dl div {
+  padding: 5px 0;
+}
+dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+#assist {
+  font-size: 14px;
+}
+.actions {
+  margin-top: 20px;
+  gap: 10px;
+}
+.actions > * {
+  flex: auto;
+}
+#confirm {
+  touch-action: none;
+  user-select: none;
+}
+#confirm.holding {
+  background-image: linear-gradient(#086453, #086453);
+  background-repeat: no-repeat;
+  animation: hold 3s linear forwards;
+}
+@keyframes hold {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #confirm.holding {
+    animation: none;
+  }
+}
+.text-button {
+  background: none;
+  color: var(--blue);
+  text-decoration: underline;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+  margin-top: 7px;
+}

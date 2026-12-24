@@ -1,15 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Sahayak Fraud Shield",
-  "version": "1.0",
-  "permissions": ["activeTab", "scripting"],
+  "name": "SentinelZero",
+  "description": "Practise reviewing simulated transfers on the SentinelZero loopback lesson only.",
+  "version": "1.1.0",
   "content_scripts": [
     {
-      "matches": ["<all_urls>", "file:///*", "http://*/*", "https://*/*"], 
-      "js": ["content.js"],
-      "css": ["extension-styles.css"],
+      "matches": ["http://127.0.0.1/sentinelzero/index.html"],
+      "include_globs": ["http://127.0.0.1:8741/sentinelzero/index.html"],
+      "js": ["rules.js", "content.js"],
       "run_at": "document_end"
     }
-  ],
-  "host_permissions": ["http://127.0.0.1:8000/*"]
+  ]
 }
