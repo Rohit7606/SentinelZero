@@ -65,7 +65,7 @@ Checks include extension activation with the preview loader blocked, explicit pr
 
 ## Rebuild the illustrations and gallery
 
-The checked-in images render without design tools. Edit the labels and geometry in [artwork.cjs](artwork.cjs) to regenerate the outlined SVGs. Inter and Rajdhani use the [Inter licence](../fonts/inter-LICENSE.txt) and [Rajdhani licence](../fonts/rajdhani-LICENSE.txt). The [transfer review banner](assets/review-banner.svg) uses the same local type at 1800 × 675.
+The checked-in images render without design tools. Edit the labels and geometry in [artwork.cjs](artwork.cjs) to regenerate the outlined SVGs. Inter and Rajdhani use the [Inter licence](../fonts/inter-LICENSE.txt) and [Rajdhani licence](../fonts/rajdhani-LICENSE.txt). The [README banner](assets/sentinelzero-hero.png) is a standalone 2048 × 768 PNG. The SVG generator leaves it unchanged.
 
 ```sh
 npm install --prefix docs --no-save --package-lock=false fontkit@2.0.4 wawoff2@2.0.1 sharp@0.34.5

@@ -1,4 +1,4 @@
-[![SentinelZero browser extension — A moment to check before you send. A transfer review slip prompts a pause.](docs/assets/review-banner.svg)](docs/assets/review-banner.svg)
+[![SentinelZero browser extension prototype — Fraud prevention for online banking. A fishing hook catches a pixelated cursor.](docs/assets/sentinelzero-hero.png)](docs/assets/sentinelzero-hero.png)
 
 # SentinelZero
 
