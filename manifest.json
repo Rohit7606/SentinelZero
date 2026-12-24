@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SentinelZero",
-  "description": "Practise reviewing simulated transfers on the SentinelZero loopback lesson only.",
-  "version": "1.1.0",
+  "description": "Review recipient and editing signals before a simulated transfer on the local fictional bank page.",
+  "version": "1.2.0",
   "content_scripts": [
     {
       "matches": ["http://127.0.0.1/sentinelzero/index.html"],

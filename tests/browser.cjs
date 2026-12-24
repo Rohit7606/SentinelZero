@@ -81,18 +81,41 @@ async function run(engine, width, extension) {
       await $('bank-submit-btn').click();
       await page.locator('dialog[open][data-state=' + state + ']').waitFor({ timeout: 3000 });
     };
-    await page.goto(entry);
+    const openBank = async () => {
+      await page.goto(entry);
+      if (!extension) {
+        await $('preview').waitFor();
+        assert.equal(await $('bank-submit-btn').isDisabled(), true);
+        assert.equal(await $('receipt').count(), 0);
+        assert.equal(await page.locator('main[data-active]').count(), 0);
+        await $('preview').click();
+      }
+      await page.waitForSelector('main[data-active]', { timeout: 5000 });
+      assert.equal(await $('preview').isVisible(), false);
+      assert.equal(await $('receipt').count(), 1);
+      assert.match(await $('status').innerText(), extension ? /^Extension active/ : /^Page preview/);
+    };
+    await openBank();
     await page.waitForSelector('main[data-active]', { timeout: 5000 });
     assert.equal(
       await page.locator('main').getAttribute('data-active'),
       extension ? 'extension' : 'page',
     );
     await select('481234870', '4500');
-    await shot('practice');
+    await shot('bank');
     await wait(1100);
     await check('review');
     await shot('review');
+    assert.equal(await $('source').innerText(), extension ? 'Browser extension' : 'Page preview');
+    assert.equal(await $('flag').innerText(), 'RECIPIENT PATTERN');
     await wait(1200);
+    if (main) {
+      await $('alternative').click();
+      assert.equal(await $('confirm').isDisabled(), true);
+      assert.equal(await $('confirm').innerText(), 'Review in progress');
+      assert.equal(await $('alternative').isVisible(), false);
+      await wait(1600);
+    }
     await $('cancel').click();
     await select('888888888', '4500');
     await wait(750);
@@ -100,11 +123,12 @@ async function run(engine, width, extension) {
     await shot('blocked');
     assert.equal(await $('remaining').innerText(), '₹25,000');
     assert.equal(await $('confirm').isVisible(), false);
-    await wait(1500);
+    await wait(1750);
+    assert.equal(await $('decision').innerText(), 'Transfer blocked');
     await $('explain').click();
     await page.waitForURL('**/dashboard.html');
     await page.evaluate(() => window.scrollTo(0, 0));
-    await shot('lesson');
+    await shot('report');
     await wait(1350);
     assert.equal(requests.length, 0);
     await $('language').selectOption('ta');
@@ -124,7 +148,7 @@ async function run(engine, width, extension) {
       await $('analyse').click();
       await page.getByText(/Model unavailable/).waitFor();
     }
-    await page.goto(entry);
+    await openBank();
     await $('bank-submit-btn').click();
     assert.match(await $('error').innerText(), /recipient/);
     await select('407052806', '25001');
@@ -132,6 +156,7 @@ async function run(engine, width, extension) {
     assert.match(await $('error').innerText(), /25,000/);
     await select('407052806', '4500');
     await check('clear');
+    await shot('clear');
     await page.evaluate(() => document.getElementById('transfer-form').requestSubmit());
     assert.equal(await page.locator('dialog[open]').count(), 1);
     await $('confirm').click();
@@ -149,12 +174,22 @@ async function run(engine, width, extension) {
       await $('confirm').click({ delay: 3150 });
       assert.equal(await $('decision').innerText(), 'Simulation complete');
       await $('cancel').click();
-      await select('407052806', '1245678');
-      for (let i = 0; i < 6; i++) await $('amount-input').press('Backspace');
+      await select('407052806', '4500');
+      for (let i = 0; i < 6; i++) {
+        await $('amount-input').press('Backspace');
+        await $('amount-input').press('0');
+      }
       await check('review');
       assert.match(await $('reason').innerText(), /corrections/);
+      assert.equal(await $('flag').innerText(), 'BEHAVIOURAL SIGNAL');
+      await shot('behaviour');
     }
     await $('alternative').press('Enter');
+    if (main && capture) {
+      await wait(1200);
+      await shot('timer');
+      assert.equal(await $('confirm').isDisabled(), true);
+    }
     await page.getByText(/Review time complete/).waitFor({ timeout: 5500 });
     await $('confirm').press('Enter');
     assert.equal(await $('decision').innerText(), 'Simulation complete');
@@ -162,7 +197,13 @@ async function run(engine, width, extension) {
     assert.equal(await $('receipt').isVisible(), false);
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
     if (extension) {
-      // Load a different document. A fragment change alone keeps the same lesson.
+      // The extension still creates its warning when the page preview script is absent.
+      await page.route(home + 'preview.js', (r) => r.abort());
+      await openBank();
+      await select('888888888', '4000');
+      await check('blocked');
+      assert.equal(await $('source').innerText(), 'Browser extension');
+      // Load a different document. A fragment change alone keeps the same document.
       await page.goto(home + 'dashboard.html');
       await page.goto(entry + '#unrelated');
       await page.waitForTimeout(250);
@@ -173,7 +214,7 @@ async function run(engine, width, extension) {
         await page.route(other, (r) =>
           r.fulfill({
             contentType: 'text/html',
-            body: '<main data-lesson="sentinelzero"><button type="submit">Untouched</button></main>',
+            body: '<main data-bank-demo="sentinelzero"><button type="submit">Untouched</button></main>',
           }),
         );
         await page.goto(other);

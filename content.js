@@ -1,13 +1,16 @@
-// The manifest and the stand-alone page share this lesson. Only one binds the form.
+// The MV3 content script takes priority. The page loads this code only on explicit preview.
 (() => {
   const rules = globalThis.SentinelRules;
   if (!rules || window !== top || location.href !== 'http://127.0.0.1:8741/sentinelzero/index.html')
     return;
   const extension = !!globalThis.chrome?.runtime?.id;
   const init = () => {
-    const main = document.querySelector('main[data-lesson="sentinelzero"]');
+    const main = document.querySelector('main[data-bank-demo="sentinelzero"]');
     if (!main || main.dataset.active) return;
+    const template = main.querySelector('#intervention');
+    if (!template || !main.querySelector('#transfer-form')) return;
     main.dataset.active = extension ? 'extension' : 'page';
+    main.append(template.content.cloneNode(true));
     const $ = (id) => document.getElementById(id);
     const form = $('transfer-form'),
       account = $('account-input'),
@@ -23,7 +26,15 @@
       ready = false,
       resultId;
     $('bank-submit-btn').disabled = false;
-    write('status', (extension ? 'Extension' : 'Page demo') + ' active · Decisions stay in this tab.');
+    $('preview').hidden = true;
+    $('report').hidden = false;
+    write('source', extension ? 'Browser extension' : 'Page preview');
+    write(
+      'status',
+      extension
+        ? 'Extension active · Local checks before confirmation'
+        : 'Page preview · Extension inactive',
+    );
     function stop() {
       clearTimeout(timer);
       timer = null;
@@ -53,7 +64,15 @@
       modal.dataset.state = state;
       write(
         'flag',
-        blocked ? 'List match' : review ? 'Rule match' : done ? 'Practice receipt' : 'No rule match',
+        blocked
+          ? 'Recipient on blocklist'
+          : review
+            ? result.signal === 'pattern'
+              ? 'Recipient pattern'
+              : 'Behavioural signal'
+            : done
+              ? 'Simulated receipt'
+              : 'Transfer review',
       );
       write(
         'decision',
@@ -70,7 +89,7 @@
       write('amount', money(result.amount));
       write(
         'balance-label',
-        blocked ? 'Unchanged balance' : done ? 'Balance after practice' : 'Balance if confirmed',
+        blocked ? 'Unchanged balance' : done ? 'Balance after simulation' : 'Balance if confirmed',
       );
       write('remaining', money(blocked ? rules.balance : result.remaining));
       write(
@@ -108,7 +127,11 @@
         return;
       }
       stop();
-      result = { ...result, state: 'done', reason: 'This practice round is over. No money was sent.' };
+      result = {
+        ...result,
+        state: 'done',
+        reason: 'The simulated transfer is complete. No money was sent.',
+      };
       signals = rules.empty();
       ready = false;
       show();
@@ -131,7 +154,9 @@
       btn.classList.add('holding');
       if (free) {
         btn.disabled = true;
-        $('alternative').disabled = true;
+        $('alternative').hidden = true;
+        write('confirm', 'Review in progress');
+        $('cancel').focus();
         write('assist', 'Review the details for three seconds. You can still go back.');
       }
       timer = setTimeout(() => {
@@ -176,6 +201,5 @@
       form.reset();
     });
   };
-  if (extension) init();
-  else window.addEventListener('load', () => setTimeout(init, 80), { once: true });
+  init();
 })();

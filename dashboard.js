@@ -1,9 +1,9 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const captions = {
-  en: 'Pause. This practice recipient is on the sample list. Check the recipient and amount before continuing.',
-  hi: 'रुकें। यह प्राप्तकर्ता अभ्यास सूची में है। आगे बढ़ने से पहले प्राप्तकर्ता और राशि की जाँच करें।',
-  ta: 'நிறுத்துங்கள். இந்தப் பெறுநர் பயிற்சிப் பட்டியலில் உள்ளார். தொடரும் முன் பெறுநரையும் தொகையையும் சரிபார்க்கவும்.',
+  en: 'Stop. The recipient matches the sample blocklist. Check the request independently before taking any further action.',
+  hi: 'रुकें। यह प्राप्तकर्ता डेमो की अवरुद्ध सूची में है। आगे बढ़ने से पहले अनुरोध की स्वतंत्र रूप से पुष्टि करें।',
+  ta: 'நிறுத்துங்கள். இந்தப் பெறுநர் மாதிரித் தடைப் பட்டியலில் உள்ளார். தொடரும் முன் கோரிக்கையைத் தனியாகச் சரிபாருங்கள்.',
 };
 function update() {
   const lang = $('language').value;
@@ -78,7 +78,7 @@ $('analyse').onclick = async () => {
       '. A negative score marks an unusual sample, not a fraud probability.';
   } catch {
     output.textContent =
-      'Model unavailable. Start the local API and retry. Transfer practice still works.';
+      'Model unavailable. Start the local API and retry. Browser checks still work.';
   } finally {
     button.disabled = menu.disabled = false;
   }
