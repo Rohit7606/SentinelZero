@@ -2,18 +2,11 @@
 
 # SentinelZero
 
-**What if your browser could interrupt a transfer while a scammer is still on the phone?**
+SentinelZero is a browser extension prototype that pauses a transfer when a recipient or typing pattern warrants a second look. On the fictional Rill Demo Bank page, it explains the warning and can block confirmation before any simulated payment.
 
-SentinelZero is a browser extension prototype for preventing financial fraud before a transfer goes through. It checks the recipient and how the amount is entered, then places a warning over the banking page when a rule matches. Depending on the signal, it asks the user to pause or blocks confirmation.
+[![Manifest V3](docs/assets/mv3.svg)](manifest.json) [![JavaScript](docs/assets/js.svg)](docs/engineering.md#extension-intervention) [![Python](docs/assets/python.svg)](requirements.txt) [![FastAPI](docs/assets/api.svg)](docs/engineering.md#model-inputs) [![scikit-learn](docs/assets/forest.svg)](docs/engineering.md#synthetic-evaluation)
 
-> **Runner-up — [Hack2TechSustain 2.0](https://unstop.com/o/1537998)**<br>
-> Team Code Carnivores · Madras Institute of Technology (MIT), Chennai
-
-[![Manifest V3](docs/assets/mv3.svg)](manifest.json) [![scikit-learn](docs/assets/forest.svg)](docs/engineering.md#synthetic-evaluation) [![JavaScript](docs/assets/js.svg)](docs/engineering.md#extension-intervention) [![FastAPI](docs/assets/api.svg)](docs/engineering.md#model-inputs) [![Python](docs/assets/python.svg)](requirements.txt)
-
----
-
-[Walkthrough](#walkthrough) · [Gallery](#gallery) · [Decision rules](#decision-rules) · [Architecture](#architecture) · [Install](#install-the-extension) · [Tests](#tests)
+[Install the extension](#install-the-extension)
 
 ## A warning before confirmation
 
@@ -25,22 +18,20 @@ SentinelZero flags a pattern in the recipient ID. The overlay keeps the recipien
 
 In voice phishing, or vishing, a caller can pressure someone into sending money. In a “digital arrest” scam, the caller may pose as an official and demand immediate action. The person at the keyboard can be the genuine account holder and still be acting under pressure.
 
-SentinelZero explores a chance to interrupt that pressure at the point of confirmation. The warning explains what triggered it and gives the user a way to back out. **Rill Demo Bank** is the fictional banking interface that hosts the demonstration.
+The extension interrupts the transfer at confirmation, while the user can still go back.
 
-| Feature | What the user sees |
-| --- | --- |
-| Recipient checks | An exact blocklist match stops the transfer. A digit pattern prompts a review. |
-| Behavioural checks | Repeated corrections or a paste combined with rapid typing can trigger a pause. |
-| Deliberate confirmation | Hold for three seconds, or wait and confirm separately using the keyboard. |
-| Risk report | Read a blocklist explanation in English, Hindi or Tamil. A matching local voice can read it aloud. |
+## Key features
+
+- **Recipient checks** — An exact blocklist match stops the transfer. A digit pattern prompts a review.
+- **Behavioural checks** — Repeated corrections or a paste combined with rapid typing can trigger a pause.
+- **Deliberate confirmation** — Hold for three seconds, or wait and confirm separately using the keyboard.
+- **Risk report** — Read a blocklist explanation in English, Hindi or Tamil. A matching local voice can read it aloud.
 
 ## Walkthrough
 
 Watch the unpacked extension pause a transfer, handle cancellation, block a different recipient and open the explanation behind that decision.
 
-[![Recorded Chromium session showing the banking form, a timed intervention, a blocklist match and the risk report.](docs/assets/walkthrough.gif)](docs/assets/walkthrough.gif)
-
-[View the still images](#gallery) or select any capture to open it at full resolution.
+[![Recorded Chromium session showing the banking form, a timed intervention, a blocklist match and the risk report.](docs/assets/walkthrough.gif)](docs/assets/timer.webp)
 
 ## Gallery
 
@@ -91,7 +82,7 @@ The report pairs a multilingual warning with an illustrative relay diagram. A se
 
 ## Decision rules
 
-[![A blocklist match stops confirmation. A recipient pattern or editing signal prompts a pause. Otherwise the user reviews and confirms.](docs/assets/decisions.svg)](docs/assets/decisions.svg)
+<p align="center"><a href="docs/assets/decisions.svg"><img src="docs/assets/decisions.svg" width="90%" alt="A blocklist match stops confirmation. A recipient pattern or editing signal prompts a pause. Otherwise the user reviews and confirms."></a></p>
 
 The extension applies deterministic rules in order. An exact match on the eight-entry local list takes priority. Otherwise, three consecutive ascending digits in the recipient ID, a paste with a measured mean typing interval below 50 ms, or more than five backward deletions trigger a review.
 
@@ -105,19 +96,17 @@ The optional Python service uses an Isolation Forest to explore unusual combinat
 
 ## Architecture
 
-[![Rill Demo Bank hosts the form. The extension intercepts submission, checks local signals and controls confirmation. A separate preset flows through FastAPI to Isolation Forest.](docs/assets/architecture.svg)](docs/assets/architecture.svg)
+<p align="center"><a href="docs/assets/architecture.svg"><img src="docs/assets/architecture.svg" width="94%" alt="Rill Demo Bank hosts the form. The extension intercepts submission, checks local signals and controls confirmation. A separate preset flows through FastAPI to Isolation Forest."></a></p>
 
 The content script intercepts the form’s submit event before any simulated outcome. The optional API receives only fixed examples selected on the report page. The extension works with that service offline.
 
-### Technology
+### Technology stack
 
-| Component | Role |
-| --- | --- |
-| Manifest V3 and JavaScript | Scope activation, evaluate rules and control the dialog |
-| HTML and CSS | Present the fictional bank, extension overlay and report |
-| Python, FastAPI and Pydantic | Serve the optional experiment and validate inputs |
-| NumPy and scikit-learn | Generate reproducible data and fit the forest |
-| Playwright | Test the installed extension and explicit page preview |
+- **Manifest V3 and JavaScript** — Scope activation, evaluate rules and control the dialog
+- **HTML and CSS** — Present the fictional bank, extension overlay and report
+- **Python, FastAPI and Pydantic** — Serve the optional experiment and validate inputs
+- **NumPy and scikit-learn** — Generate reproducible data and fit the forest
+- **Playwright** — Test the installed extension and explicit page preview
 
 ## Install the extension
 
@@ -131,7 +120,7 @@ The content script intercepts the form’s submit event before any simulated out
 3. Open [Rill Demo Bank](http://127.0.0.1:8741/sentinelzero/index.html). Check for **Extension active**. Reload if the page was already open.
 4. Select Linden Express, enter a fictional whole amount and choose **Review simulated transfer**. Go back and choose Aster Desk to see the block.
 
-Without the extension, **Open preview** runs the same rules in the page and labels the dialog **Page preview**. See the [setup guide](docs/verification.md) for the optional API and more scenarios.
+Without the extension, **Open preview** runs the same rules in the page and labels the dialog **Page preview**.
 
 ## Tests
 
@@ -150,15 +139,16 @@ SentinelZero is an independent hackathon prototype. It runs only on the supplied
 
 Real banking compatibility, fraud detection accuracy and financial outcomes remain unverified. Evaluating them would require separate research and institutional approval.
 
-## Sustainability & Social Impact
-
-<table>
-<tr>
-<td width="80"><img src="docs/assets/education.svg" width="64" alt="Open book and pencil for education"></td>
-<td><a href="https://sdgs.un.org/goals/goal4"><strong>SDG 4 — Quality Education</strong></a><br>Multilingual explanations can support digital financial literacy by showing why a transfer stops. Learning outcomes have not been measured.</td>
-</tr>
-</table>
-
 ## Documentation
 
-[Extension design and model details](docs/engineering.md) · [Setup, tests and visual assets](docs/verification.md)
+- **[Extension design](docs/engineering.md)** — Browser rules and the separate anomaly experiment.
+- **[Setup and verification](docs/verification.md)** — Demo scenarios, optional API, tests and visual assets.
+
+## Sustainability & Social Impact
+
+<p><a href="https://sdgs.un.org/goals/goal4"><img src="docs/assets/education.svg" alt="Book and pencil" width="48" height="48" align="left"></a><strong><a href="https://sdgs.un.org/goals/goal4">SDG 4 — Quality Education</a></strong><br>
+English, Hindi and Tamil explanations show why a simulated transfer stops.</p>
+
+## Recognition
+
+Team Code Carnivores finished as runner-up at [Hack2TechSustain 2.0](https://unstop.com/o/1537998), Madras Institute of Technology (MIT), Chennai.
